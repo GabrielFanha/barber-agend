@@ -1,0 +1,10 @@
+.env
+.env.local
+.env.*.local
+dist/
+node_modules/
+.DS_Store
+dump/
+backup-*.tar.gz
+.supabase/
+*.log

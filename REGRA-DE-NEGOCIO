@@ -1,0 +1,392 @@
+# REGRAS DE NEGÓCIO — Sistema de Agenda para Barbearia
+
+**Versão:** 1.3  
+**Data:** 05/11/2026  
+**Status:** Regras de negócio consolidadas
+
+---
+
+## 1. Objetivo
+
+Este documento define as regras de negócio que deverão orientar o funcionamento do sistema de agenda da barbearia.
+
+As regras complementam o PRD e deverão ser consideradas durante a modelagem do banco de dados, desenvolvimento das funcionalidades, validações e testes.
+
+## 2. Clientes
+
+### RN-001 — Cadastro de clientes
+O cadastro de clientes deverá conter somente nome e telefone.
+
+### RN-002 — Identificação de clientes
+O telefone será utilizado como principal dado de identificação do cliente.
+
+### RN-003 — Cadastro automático pelo agendamento
+Quando um cliente realizar um agendamento online e ainda não estiver cadastrado, o sistema deverá criar seu cadastro automaticamente.
+
+### RN-004 — Reutilização de cadastro
+Quando o telefone informado já estiver cadastrado, o sistema deverá vincular o agendamento ao cliente existente, evitando duplicidade de cadastro.
+
+### RN-005 — Histórico de clientes
+Cada cliente deverá possuir um histórico contendo todos os seus agendamentos, inclusive os cancelados.
+
+### RN-006 — Carteira compartilhada
+A carteira de pacotes e créditos deverá pertencer ao cliente dentro da barbearia, podendo ser utilizada nos diferentes agendamentos elegíveis.
+
+### RN-007 — Edição de cadastro
+O administrador poderá consultar e editar nome e telefone do cliente.
+
+### RN-008 — Exclusão de clientes
+A exclusão de um cliente não deverá comprometer o histórico de agendamentos, pacotes ou movimentações financeiras relacionadas. Registros históricos deverão preservar suas referências.
+
+---
+
+## 3. Serviços
+
+### RN-009 — Cadastro de serviços
+Cada serviço deverá possuir nome, preço e duração em minutos.
+
+### RN-010 — Alteração de serviços
+O administrador poderá alterar nome, preço, duração e disponibilidade de um serviço.
+
+### RN-011 — Preservação histórica
+Alterações realizadas no cadastro de um serviço não deverão modificar o preço ou a duração registrados em agendamentos anteriores.
+
+### RN-012 — Serviços indisponíveis
+Um serviço marcado como indisponível não poderá ser selecionado em novos agendamentos online. Agendamentos existentes deverão preservar seus dados históricos.
+
+---
+
+## 4. Funcionamento e disponibilidade da agenda
+
+### RN-013 — Dias e horários de funcionamento
+O administrador poderá configurar individualmente os dias e horários de funcionamento da barbearia.
+
+### RN-014 — Horários diferentes por dia
+O sistema deverá permitir horários diferentes para cada dia da semana.
+
+### RN-015 — Pausas
+O administrador poderá configurar períodos de pausa na agenda. Esses períodos não deverão aparecer como disponíveis para agendamento online.
+
+### RN-016 — Bloqueios específicos
+O administrador poderá criar bloqueios em datas e horários específicos, informando o motivo.
+
+### RN-017 — Antecedência mínima online
+O cliente deverá realizar agendamentos online com pelo menos uma hora de antecedência em relação ao início do primeiro serviço.
+
+### RN-018 — Antecedência máxima online
+O cliente poderá realizar agendamentos online com até 30 dias de antecedência.
+
+### RN-019 — Ausência de intervalo obrigatório
+Não haverá intervalo obrigatório entre agendamentos. Um serviço poderá começar exatamente no horário em que o serviço anterior terminar.
+
+### RN-020 — Duração total do agendamento
+A duração de um agendamento será calculada pela soma das durações dos serviços selecionados.
+
+### RN-021 — Conflito de horários
+O sistema não poderá permitir que dois agendamentos ocupem períodos sobrepostos na agenda.
+
+### RN-022 — Validação de disponibilidade
+A disponibilidade deverá ser validada no momento da consulta e novamente no momento da gravação do agendamento.
+
+### RN-023 — Agendamentos administrativos fora do expediente
+O administrador poderá criar agendamentos em qualquer horário, inclusive fora dos horários de funcionamento e em horários não disponibilizados para o cliente.
+
+Essa permissão é exclusiva da área administrativa e não deverá ampliar os horários disponíveis para agendamento público.
+
+### RN-024 — Identificação de exceções
+Agendamentos criados fora do funcionamento configurado deverão ser identificados como exceções na área administrativa.
+
+### RN-025 — Cálculo dinâmico de horários
+Os horários disponíveis para o cliente deverão ser calculados dinamicamente, considerando a duração total dos serviços, os horários de funcionamento, as pausas, os bloqueios e os agendamentos existentes.
+
+### RN-026 — Exibição de horários próximos
+O sistema deverá apresentar todos os horários possíveis, inclusive opções próximas entre si, desde que respeitem a duração dos serviços e a disponibilidade real da agenda.
+
+---
+
+## 5. Agendamentos
+
+### RN-027 — Agendamento online
+O fluxo de agendamento online deverá seguir esta sequência:
+
+1. Seleção de serviços.
+2. Seleção de data.
+3. Seleção de horário disponível.
+4. Informações do cliente: nome e telefone.
+5. Confirmação do agendamento.
+
+### RN-028 — Confirmação automática
+O agendamento online será confirmado automaticamente após a gravação bem-sucedida e a validação final da disponibilidade.
+
+### RN-029 — Múltiplos serviços
+Um único agendamento poderá conter vários serviços, como corte e barba.
+
+### RN-030 — Múltiplos agendamentos por cliente
+O mesmo cliente poderá possuir vários agendamentos futuros, sem limite de quantidade definido pelo sistema.
+
+### RN-031 — Edição de agendamentos
+O administrador poderá editar cliente, serviços, data e horário de um agendamento, desde que respeitadas as regras de disponibilidade e consumo de créditos.
+
+### RN-032 — Preservação de preço e duração
+Cada agendamento deverá armazenar uma cópia do preço e da duração dos serviços no momento da reserva. Alterações futuras no cadastro dos serviços não deverão modificar esses valores históricos.
+
+### RN-033 — Cancelamento de agendamentos
+O cancelamento deverá ser realizado pelo administrador.
+
+O cliente deverá entrar em contato com a barbearia para solicitar o cancelamento.
+
+### RN-034 — Histórico de cancelamentos
+Agendamentos cancelados deverão permanecer registrados no sistema e no histórico do cliente.
+
+### RN-035 — Liberação de horário
+Após o cancelamento, o horário deverá ser liberado para novos agendamentos, desde que não exista outro conflito.
+
+### RN-036 — Não exclusão definitiva
+O administrador não poderá excluir definitivamente um agendamento. A operação disponível deverá ser o cancelamento, preservando o histórico.
+
+### RN-037 — Confirmação online na tela
+Após concluir um agendamento online, o cliente deverá visualizar uma confirmação na própria tela.
+
+Não haverá envio automático de confirmação por WhatsApp no MVP.
+
+### RN-038 — Ausência de status operacional
+O MVP não terá controle de status como pendente, em andamento, concluído, presente ou ausente.
+
+A conclusão do serviço será tratada operacionalmente pelo administrador no momento de registrar o consumo de créditos, quando aplicável.
+
+### RN-039 — Edição após consumo registrado
+Não será permitido editar os serviços de um agendamento depois que o serviço tiver sido concluído e os créditos correspondentes tiverem sido consumidos.
+
+A restrição deverá impedir alterações que comprometam o histórico de utilização dos pacotes.
+
+---
+
+## 6. Pacotes
+
+### RN-040 — Cadastro de pacotes
+O administrador poderá cadastrar pacotes contendo diferentes serviços e quantidades de créditos.
+
+### RN-041 — Composição de pacotes
+Um pacote poderá combinar diferentes serviços e quantidades, por exemplo:
+
+- 4 cortes de cabelo.
+- 2 serviços de barba.
+
+### RN-042 — Venda de pacotes
+A venda de um pacote deverá ser registrada por meio da seleção do cliente, seleção do pacote e confirmação da operação.
+
+### RN-043 — Valor de venda
+O administrador poderá ajustar o valor do pacote no momento da venda, registrando o valor efetivamente pago pelo cliente.
+
+### RN-044 — Aquisições independentes
+Cada venda de pacote deverá gerar uma aquisição independente, com saldo, valor, data de aquisição e validade próprios.
+
+### RN-045 — Validade padrão
+Pacotes não terão validade por padrão.
+
+O administrador poderá configurar uma validade específica para cada pacote ou aquisição, conforme as opções disponibilizadas pelo sistema.
+
+### RN-046 — Início da validade
+Quando houver validade configurada, a contagem começará no primeiro consumo de crédito daquela aquisição.
+
+A primeira utilização de qualquer serviço do pacote iniciará a validade para todos os créditos daquela aquisição.
+
+### RN-047 — Créditos vencidos
+Créditos vencidos não poderão ser consumidos automaticamente.
+
+Quando o pacote estiver vencido, o administrador deverá avaliar a situação do cliente e poderá realizar a renovação por meio da abertura de uma nova aquisição de pacote, conforme a regra de atendimento definida neste documento.
+
+### RN-048 — Cobertura integral do serviço
+Quando um serviço estiver coberto pelo pacote, o crédito correspondente deverá cobrir integralmente o serviço, mesmo que o preço individual do serviço seja aumentado posteriormente.
+
+Não deverá ser cobrada diferença de preço por esse motivo.
+
+### RN-049 — Utilização parcial
+O cliente poderá utilizar parcialmente os créditos de um pacote, sem precisar consumir todos os serviços ou créditos de uma só vez.
+
+### RN-050 — Pacotes com serviços mistos
+Um agendamento poderá conter serviços cobertos por pacote e serviços pagos individualmente.
+
+### RN-051 — Pacotes com validade ilimitada
+Pacotes sem validade configurada poderão ser utilizados enquanto houver créditos disponíveis, respeitando as demais regras de utilização.
+
+### RN-052 — Renovação de pacote
+O administrador poderá registrar a abertura de um novo pacote para o cliente no momento do atendimento, inclusive quando o pacote anterior estiver vencido ou não possuir saldo suficiente para o serviço realizado.
+
+A nova aquisição deverá registrar corretamente a composição, o valor e os créditos disponibilizados.
+
+### RN-053 — Registro de aquisição
+Toda abertura de pacote deverá gerar um registro independente, permitindo consultar quando foi adquirido, qual pacote foi contratado, qual valor foi registrado e quais créditos foram disponibilizados.
+
+---
+
+## 7. Utilização de créditos
+
+### RN-054 — Consumo manual
+Os créditos não serão descontados no momento do agendamento.
+
+O administrador deverá registrar manualmente o consumo quando o serviço for realizado.
+
+### RN-055 — Saldo disponível
+A carteira do cliente deverá apresentar os créditos disponíveis por serviço e por aquisição de pacote.
+
+Exemplo: Corte — 2 de 4 créditos disponíveis.
+
+### RN-056 — Associação entre serviços e créditos
+Um crédito somente poderá ser utilizado para o serviço correspondente à sua composição no pacote.
+
+### RN-057 — Prioridade de consumo
+Quando o cliente possuir mais de uma aquisição elegível para o mesmo serviço, o sistema deverá priorizar a aquisição com vencimento mais próximo.
+
+Aquisições sem validade deverão ser consideradas depois das aquisições com vencimento definido, quando aplicável.
+
+### RN-058 — Créditos não reservados
+Os créditos não serão reservados nem descontados durante o agendamento.
+
+O cliente poderá possuir vários agendamentos futuros utilizando créditos de uma mesma aquisição, sem bloqueio antecipado de saldo.
+
+### RN-059 — Validação no consumo
+O saldo deverá ser validado no momento em que o administrador registrar o consumo.
+
+Se não houver créditos suficientes, o sistema deverá impedir o consumo daquela aquisição e informar o administrador.
+
+### RN-060 — Renovação no atendimento
+Quando o cliente comparecer para realizar o serviço e não houver créditos suficientes ou a aquisição estiver vencida, o administrador poderá abrir uma nova aquisição de pacote para o cliente.
+
+O serviço realizado deverá ser registrado como consumo da nova aquisição, quando estiver contemplado por ela.
+
+A operação deverá preservar o histórico da aquisição anterior e registrar separadamente a nova aquisição e seu consumo.
+
+### RN-061 — Concessão manual de créditos
+O administrador poderá conceder créditos manualmente ao cliente, por cortesia, promoção ou compensação.
+
+### RN-062 — Validade de créditos concedidos
+Ao conceder créditos manualmente, o administrador deverá poder definir uma validade ou escolher que os créditos não tenham vencimento.
+
+### RN-063 — Cancelamento e créditos
+O cancelamento de um agendamento não deverá consumir créditos.
+
+Como os créditos não são reservados no momento do agendamento, o cancelamento deverá manter o saldo disponível, sem necessidade de devolução de crédito que ainda não tenha sido consumido.
+
+### RN-064 — Remoção de serviço de uma reserva
+Quando um serviço coberto por pacote for removido de um agendamento antes do consumo, nenhum crédito deverá ser descontado por aquele serviço.
+
+### RN-065 — Estorno de consumo indevido
+Caso um consumo tenha sido registrado incorretamente, o administrador deverá poder realizar o estorno, preservando o lançamento original e registrando a movimentação inversa.
+
+### RN-066 — Histórico de movimentações
+O sistema deverá manter histórico de vendas, concessões, consumos e estornos de créditos.
+
+Cada movimentação deverá permitir identificar a aquisição relacionada, o tipo de operação, a data e o responsável pelo registro.
+
+### RN-067 — Autorização de utilização excepcional
+Quando houver necessidade de tratar uma situação excepcional envolvendo pacote vencido, o administrador deverá utilizar o fluxo de renovação e registro de nova aquisição definido na RN-052 e RN-060.
+
+A nova aquisição deverá preservar a rastreabilidade da operação, sem alterar ou apagar o histórico do pacote anterior.
+
+---
+
+## 8. Painel e indicadores
+
+### RN-068 — Dashboard inicial
+Após o login, o administrador deverá visualizar a agenda do dia como tela inicial do sistema.
+
+### RN-069 — Visualizações e indicadores
+O sistema deverá oferecer:
+
+- Visualização diária da agenda.
+- Visualização semanal da agenda.
+- Visualização em lista.
+- Indicador de quantidade de agendamentos.
+- Indicador de quantidade de clientes.
+- Indicador de serviços mais utilizados.
+
+Os indicadores deverão utilizar os dados registrados no sistema e não deverão alterar os registros operacionais.
+
+---
+
+## 9. Integridade, segurança e rastreabilidade
+
+As regras a seguir complementam as regras funcionais e deverão orientar a implementação técnica.
+
+### RN-070 — Integridade de agendamentos simultâneos
+O sistema deverá garantir que duas operações simultâneas não consigam confirmar reservas conflitantes para o mesmo período.
+
+A validação deverá ocorrer de maneira segura no momento da gravação, não apenas na interface.
+
+### RN-071 — Integridade de créditos
+O sistema deverá impedir que duas operações simultâneas consumam a mesma unidade de crédito, gerando saldo incorreto.
+
+### RN-072 — Histórico de estornos
+O estorno deverá gerar uma movimentação inversa, mantendo o registro original, a data, o responsável e a justificativa, quando aplicável.
+
+### RN-073 — Rastreabilidade administrativa
+Operações importantes deverão permitir identificar o administrador responsável e o momento em que foram realizadas.
+
+### RN-074 — Proteção da área administrativa
+Somente usuários autenticados e autorizados poderão acessar as funcionalidades administrativas.
+
+### RN-075 — Integridade das aquisições
+A venda, concessão, consumo e estorno de créditos deverão manter vínculo com suas respectivas aquisições, permitindo reconstruir o histórico de saldo.
+
+### RN-076 — Preservação dos dados históricos
+Alterações nos cadastros atuais não deverão modificar registros históricos de agendamentos, vendas, pacotes e movimentações.
+
+### RN-077 — Consistência entre agendamento e consumo
+O registro de consumo deverá estar associado ao serviço efetivamente realizado e à aquisição de créditos utilizada.
+
+### RN-078 — Operações críticas
+Operações que alterem disponibilidade de horários ou saldo de créditos deverão ser executadas com garantias de integridade no banco de dados, evitando registros parciais ou inconsistentes.
+
+---
+
+## 10. Regras fora do escopo do MVP
+
+As seguintes funcionalidades não serão implementadas na primeira versão:
+
+- Envio automático de mensagens pelo WhatsApp.
+- Lembretes automáticos de agendamento.
+- Chatbot.
+- Pagamento online.
+- Login de clientes.
+- Aplicativo nativo.
+- Múltiplos barbeiros.
+- Múltiplas unidades.
+- Controle de comissões.
+- Controle de estoque.
+- Gestão financeira completa.
+- Controle de presença, ausência ou andamento do atendimento.
+- Plataforma SaaS para outras barbearias.
+
+---
+
+## 11. Diretrizes para implementação
+
+As regras deste documento deverão ser respeitadas na arquitetura e no desenvolvimento.
+
+Pontos especialmente importantes:
+
+1. A disponibilidade de horários precisa ser validada novamente no banco de dados durante a gravação.
+2. O consumo de créditos precisa ser transacional, evitando duplicidade.
+3. Cada aquisição de pacote precisa possuir saldo e validade independentes.
+4. O histórico de movimentações não deve ser apagado ou sobrescrito.
+5. Preço e duração dos serviços devem ser preservados nos agendamentos.
+6. Agendamentos administrativos fora do expediente não devem alterar a disponibilidade pública configurada.
+7. A abertura de uma nova aquisição no atendimento deve registrar a venda e o consumo de forma rastreável.
+8. Serviços de agendamentos com consumo registrado não poderão ser editados após a conclusão do atendimento.
+9. As operações críticas deverão ser protegidas por validações no servidor e no banco de dados, e não somente na interface.
+
+---
+
+## 12. Histórico de versões
+
+| Versão | Data | Alterações |
+|---|---|---|
+| 1.0 | 31/10/2026 | Primeira consolidação das regras de negócio. |
+| 1.1 | 03/11/2026 | Atualização das regras de pacotes, créditos, agenda e operação administrativa. |
+| 1.2 | 04/11/2026 | Inclusão das decisões sobre consumo, validade, horários, carteira e histórico. |
+| 1.3 | 05/11/2026 | Definição de renovação no atendimento, agendamento administrativo em qualquer horário, validade sem vencimento por padrão, restrição de edição após consumo e exibição de todos os horários possíveis. |
+
+---
+
+**Fim das Regras de Negócio v1.3**

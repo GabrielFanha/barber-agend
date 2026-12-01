@@ -1,0 +1,60 @@
+name: DB Backup
+
+on:
+  schedule:
+    - cron: "0 3 * * *"
+  workflow_dispatch:
+    inputs:
+      target:
+        description: Ambiente de origem do dump
+        required: true
+        default: prod
+        type: choice
+        options:
+          - prod
+          - homolog
+
+concurrency:
+  group: db-backup
+  cancel-in-progress: false
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Instalar Supabase CLI
+        uses: supabase/setup-cli@v1
+        with:
+          version: latest
+
+      - name: Exportar o banco
+        env:
+          SUPABASE_DB_URL: ${{ github.event.inputs.target == 'homolog' && secrets.SUPABASE_DB_URL_HOMOLOG || secrets.SUPABASE_DB_URL_PROD }}
+          TARGET: ${{ github.event.inputs.target || 'prod' }}
+        run: |
+          set -euo pipefail
+          STAMP="$(date -u +%Y%m%dT%H%M%SZ)"
+          YEAR="$(date -u +%Y)"
+          echo "STAMP=$STAMP" >> "$GITHUB_ENV"
+          echo "YEAR=$YEAR" >> "$GITHUB_ENV"
+          echo "TARGET=$TARGET" >> "$GITHUB_ENV"
+          mkdir -p dump
+          supabase db dump --db-url "$SUPABASE_DB_URL" --role-only -f dump/roles.sql
+          supabase db dump --db-url "$SUPABASE_DB_URL" -f dump/schema.sql
+          supabase db dump --db-url "$SUPABASE_DB_URL" --data-only --use-copy -f dump/data.sql
+          tar -czf "backup-${TARGET}-${STAMP}.tar.gz" -C dump roles.sql schema.sql data.sql
+
+      - name: Enviar para o R2
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ secrets.R2_BUCKET }}
+        run: |
+          set -euo pipefail
+          aws s3 cp "backup-${TARGET}-${STAMP}.tar.gz" \
+            "s3://${R2_BUCKET}/${TARGET}/${YEAR}/backup-${STAMP}.tar.gz" \
+            --endpoint-url "https://${R2_ACCOUNT_ID}.r2.cloudflarestorage.com" \
+            --only-show-errors

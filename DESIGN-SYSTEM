@@ -1,0 +1,393 @@
+# BARBER AGENDA — FIGMA DESIGN SYSTEM
+
+**Versão:** 1.1
+**Tema:** Light
+**Abordagem:** Mobile First
+**Estilo:** Minimalista, moderno e sofisticado
+**Identidade:** Clássica e elegante, com interface contemporânea
+**Cor de destaque:** Laranja (provisória)
+
+---
+
+# 1. Estrutura do arquivo Figma
+
+Criar as seguintes páginas no arquivo:
+
+| Página               | Conteúdo                                  |
+| -------------------- | ----------------------------------------- |
+| 00 — Cover           | Identidade e apresentação                 |
+| 01 — Foundations     | Cores, tipografia, espaçamentos e efeitos |
+| 02 — Components      | Componentes reutilizáveis                 |
+| 03 — Patterns        | Combinações e padrões de interface        |
+| 04 — Mobile Screens  | Telas para celular                        |
+| 05 — Desktop Screens | Adaptações para computador                |
+| 06 — Prototype       | Fluxos navegáveis                         |
+
+Neste primeiro momento, trabalhar somente nas páginas 00, 01 e 02.
+
+# 2. Direção visual
+
+O produto deve combinar duas características:
+
+**Identidade da barbearia:**
+
+- Elegante.
+- Clássica.
+- Sofisticada.
+- Tipografia serifada no logotipo.
+- Personalidade visual própria.
+
+**Interface do aplicativo:**
+
+- Moderna.
+- Minimalista.
+- Funcional.
+- Tipografia sem serifa.
+- Navegação intuitiva.
+- Poucos elementos decorativos.
+
+Importante: não utilizar a tipografia serifada do logotipo em toda a interface. A marca e o produto devem ter linguagens complementares.
+
+# 3. Cores — Color Styles
+
+Cadastrar os seguintes estilos de cores no Figma.
+
+## Primary
+
+| Nome          | HEX     | Aplicação         |
+| ------------- | ------- | ----------------- |
+| Primary / 500 | #EA580C | Cor principal     |
+| Primary / 600 | #C2410C | Hover e interação |
+| Primary / 100 | #FFEDD5 | Fundo de destaque |
+| Primary / 50  | F       | Fundo muito suave |
+
+O laranja é provisório até a definição da cor final da marca.
+
+## Neutral
+
+| Nome          | HEX     | Aplicação              |
+| ------------- | ------- | ---------------------- |
+| Neutral / 950 | #18181B | Texto principal        |
+| Neutral / 800 | #27272A | Texto secundário forte |
+| Neutral / 600 | #52525B | Texto secundário       |
+| Neutral / 500 | #71717A | Texto auxiliar         |
+| Neutral / 300 | #D4D4D8 | Bordas secundárias     |
+| Neutral / 200 | #E4E4E7 | Bordas padrão          |
+| Neutral / 100 | #F4F4F5 | Fundo secundário       |
+| Neutral / 50  | #FAFAFA | Superfícies suaves     |
+| Neutral / 0   | #FFFFFF | Branco                 |
+
+## Semantic
+
+| Nome          | HEX     | Aplicação         |
+| ------------- | ------- | ----------------- |
+| Success / 500 | #16A34A | Sucesso           |
+| Success / 50  | #F0FDF4 | Fundo de sucesso  |
+| Warning / 500 | #D97706 | Atenção           |
+| Warning / 50  | #FFFBEB | Fundo de atenção  |
+| Danger / 500  | #DC2626 | Erros e exclusões |
+| Danger / 50   | #FEF2F2 | Fundo de erro     |
+| Info / 500    | #2563EB | Informações       |
+| Info / 50     | #EFF6FF | Fundo informativo |
+
+## Regras de cores
+
+- Fundo principal predominantemente branco.
+- Fundo secundário em cinza muito claro.
+- Textos em grafite.
+- Laranja reservado para ações principais e elementos importantes.
+- Cores semânticas utilizadas apenas quando necessário.
+- Evitar grandes áreas coloridas sem função.
+
+# 4. Tipografia — Text Styles
+
+## Fonte principal
+
+**Inter**
+
+Utilizar Inter em todos os elementos da interface.
+
+## Estilos
+
+| Nome            | Tamanho |         Peso | Line Height |
+| --------------- | ------: | -----------: | ----------: |
+| Heading / H1    |    24px | SemiBold 600 |        32px |
+| Heading / H2    |    20px | SemiBold 600 |        28px |
+| Heading / H3    |    18px | SemiBold 600 |        26px |
+| Heading / H4    |    16px | SemiBold 600 |        24px |
+| Body / Large    |    16px |  Regular 400 |        24px |
+| Body / Default  |    14px |  Regular 400 |        20px |
+| Body / Small    |    13px |  Regular 400 |        18px |
+| Label / Default |    13px |   Medium 500 |        18px |
+| Caption         |    12px |  Regular 400 |        16px |
+| Button          |    14px |   Medium 500 |        20px |
+
+## Regras
+
+- Títulos devem possuir hierarquia clara.
+- Textos auxiliares devem utilizar cores neutras.
+- Não utilizar muitos pesos diferentes na mesma tela.
+- Evitar textos muito pequenos.
+- Priorizar leitura rápida no celular.
+
+# 5. Espaçamentos — Spacing System
+
+Utilizar uma escala baseada em múltiplos de 4px.
+
+| Nome       | Valor |
+| ---------- | ----: |
+| Space / 1  |   4px |
+| Space / 2  |   8px |
+| Space / 3  |  12px |
+| Space / 4  |  16px |
+| Space / 5  |  20px |
+| Space / 6  |  24px |
+| Space / 8  |  32px |
+| Space / 10 |  40px |
+| Space / 12 |  48px |
+| Space / 16 |  64px |
+
+## Aplicações
+
+- Espaço entre ícone e texto: 8px.
+- Espaço entre label e input: 6px.
+- Espaço entre campos: 16px.
+- Padding interno de cards: 16px.
+- Espaço entre seções: 24px.
+- Margem lateral mobile: 16px.
+- Margem lateral mobile em telas com maior respiro: 20px.
+
+# 6. Border Radius
+
+Cadastrar os seguintes valores:
+
+| Nome          | Valor | Aplicação          |
+| ------------- | ----: | ------------------ |
+| Radius / XS   |   4px | Pequenos detalhes  |
+| Radius / SM   |   6px | Badges             |
+| Radius / MD   |  10px | Inputs e botões    |
+| Radius / LG   |  14px | Cards              |
+| Radius / XL   |  18px | Modais e painéis   |
+| Radius / Full | 999px | Avatares e pílulas |
+
+
+
+A identidade deve utilizar cantos suavemente arredondados, sem exageros.
+
+# 7. Efeitos e sombras
+
+## Shadows
+
+| Nome        | Configuração            | Aplicação           |
+| ----------- | ----------------------- | ------------------- |
+| Shadow / SM | 0px 1px 2px, 6% preto   | Elementos discretos |
+| Shadow / MD | 0px 4px 12px, 8% preto  | Dropdowns e menus   |
+| Shadow / LG | 0px 8px 24px, 10% preto | Modais              |
+
+Priorizar bordas discretas em vez de sombras em excesso.
+
+# 8. Grid e responsividade
+
+O desenvolvimento visual será mobile first.
+
+## Frames iniciais no Figma
+
+| Nome            | Dimensão   |
+| --------------- | ---------- |
+| Mobile Small    | 360 × 800  |
+| Mobile Standard | 390 × 844  |
+| Mobile Large    | 430 × 932  |
+| Tablet          | 768 × 1024 |
+| Desktop         | 1440 × 900 |
+
+## Grid mobile
+
+- Largura: 100%.
+- Colunas: 4.
+- Margens: 16px.
+- Gutter: 16px.
+
+## Grid tablet
+
+- Colunas: 8.
+- Margens: 24px.
+- Gutter: 16px.
+
+## Grid desktop
+
+- Colunas: 12.
+- Margens: 32px.
+- Gutter: 24px.
+- Conteúdo com largura máxima de referência de 1280px.
+
+Os valores são pontos de partida e podem ser ajustados conforme cada tela.
+
+# 9. Componentes — Components
+
+Criar os componentes utilizando Auto Layout e Variants sempre que aplicável.
+
+## 9.1 Buttons
+
+Criar `Button` com variantes:
+
+**Variant:**
+
+- Primary
+- Secondary
+- Outline
+- Ghost
+- Destructive
+
+**Size:**
+
+- Small: 32px
+- Medium: 40px
+- Large: 48px
+
+**State:**
+
+- Default
+- Hover
+- Pressed
+- Disabled
+- Loading
+
+Padrão:
+
+- Radius: 10px.
+- Padding horizontal: 16px.
+- Espaçamento entre ícone e texto: 8px.
+
+## 9.2 Inputs
+
+Criar `Input` com variantes:
+
+- Default.
+- Focus.
+- Filled.
+- Error.
+- Disabled.
+
+Altura padrão: 44px.
+
+Estrutura:
+
+- Label.
+- Campo.
+- Placeholder.
+- Ícone opcional.
+- Mensagem auxiliar ou erro.
+
+## 9.3 Select
+
+Criar `Select` com:
+
+- Default.
+- Open.
+- Selected.
+- Error.
+- Disabled.
+
+Altura: 44px.
+
+## 9.4 Cards
+
+Criar `Card` com:
+
+- Default.
+- Interactive.
+- Selected.
+
+Padrão:
+
+- Fundo branco.
+- Borda Neutral / 200.
+- Radius LG.
+- Padding de 16px.
+
+## 9.5 Badges
+
+Criar `Badge` com variantes:
+
+- Neutral.
+- Success.
+- Warning.
+- Danger.
+- Info.
+- Primary.
+
+Tamanho compacto, com texto de 12px e radius Full.
+
+## 9.6 Navigation
+
+Criar:
+
+- Sidebar Item.
+- Bottom Navigation Item.
+- Header.
+- Page Header.
+- Breadcrumb (quando necessário).
+
+No mobile, priorizar navegação inferior.
+
+## 9.7 Outros componentes
+
+Criar também:
+
+- Avatar.
+- Icon Button.
+- Checkbox.
+- Radio Button.
+- Toggle.
+- Modal.
+- Confirmation Dialog.
+- Toast.
+- Empty State.
+- Loading Skeleton.
+- Divider.
+- Search Input.
+
+# 10. Padrões específicos da aplicação
+
+Além dos componentes genéricos, reservar espaço para componentes próprios do produto:
+
+- Appointment Card.
+- Appointment Time Slot.
+- Calendar Day.
+- Calendar Navigation.
+- Service Selection Card.
+- Client List Item.
+- Package Card.
+- Package Balance.
+- Credit History Item.
+- Booking Step Indicator.
+
+Esses componentes deverão ser desenvolvidos antes das telas completas que os utilizam.
+
+# 11. Regras mobile first
+
+1. Toda tela deve ser projetada primeiro em 390px.
+2. A interface deve funcionar em 360px sem quebra.
+3. Evitar dependência de hover.
+4. Botões importantes devem possuir área de toque adequada.
+5. Utilizar formulários em coluna no celular.
+6. Priorizar ações principais na área de alcance do polegar.
+7. Evitar tabelas largas no celular.
+8. Utilizar navegação inferior na área administrativa mobile.
+9. Adaptar menus, modais e calendários para telas pequenas.
+10. Só depois adaptar as telas para tablet e desktop.
+
+# 12. Diretrizes de identidade da marca
+
+O logotipo de referência apresenta uma identidade clássica, com tipografia serifada e desenho próprio.
+
+Regras:
+
+- Preservar o desenho original do logotipo quando houver arquivo definitivo.
+- Não tentar reproduzir o logotipo usando fontes genéricas.
+- Não utilizar a fonte serifada em todos os títulos do sistema.
+- Utilizar o logotipo em áreas institucionais e de identificação.
+- Manter a interface administrativa mais neutra e funcional.
+- Ajustar a cor Primary após a definição da cor final da marca.
+
+**Critério de conclusão:** os elementos fundamentais devem estar cadastrados e reutilizáveis antes de iniciar o desenho das telas do aplicativo.
