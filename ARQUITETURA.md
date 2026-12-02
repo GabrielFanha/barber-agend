@@ -223,7 +223,7 @@ Supabase homolog               Supabase produção
 - Migrações em `supabase/migrations`, que são a fonte da estrutura e o que sobe depois para o Supabase.
 - `scripts/db-local.sh` recria o banco, aplica as migrações, o seed e a conferência das regras.
 - Seed com a barbearia, a grade de 30 minutos e o expediente de segunda a sábado, 09:00–19:00.
-- RLS e login do Supabase Auth entram na migração de nuvem. No local, as regras críticas já estão nas funções SQL.
+- `npm run dev` sobe o Vue e uma API local, no mesmo endereço, que chama as funções deste PostgreSQL. Essa API existe só na máquina de desenvolvimento. Na nuvem, a página passa a chamar o Supabase.
 
 ### 8.2 GitHub
 
